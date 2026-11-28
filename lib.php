@@ -43,6 +43,10 @@ function moneyFormat($number){
 	return number_format($number, 2, ',', '.');  
 }
 
+function fixNumberToDataBase($valor){
+    return str_replace(',', '.', $valor);
+}
+
 function desformataData($date) {
 
     if ($date == "") {

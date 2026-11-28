@@ -96,7 +96,7 @@ class ViewDividas extends ViewBase {
     			$this->criarCampo ( 'Descricao', 'descricao', $this::TEXT ),
 				$this->criarCampo ( 'Data Inicial', 'dataInicial', $this::DATE ),
 				$this->criarCampo ( 'Data Final', 'dataFinal', $this::DATE ),
-				$this->criarCampo ( 'Valor', 'valor', $this::TEXT ));
+				$this->criarCampo ( 'Valor', 'valor', $this::MONEY ));
     	
     	$botoesListar = array($this->criarBotaoListarAcao($this::CONTROLADOR, 'telaAlterarDividas',$this::ALTERAR),
     			$this->criarBotaoListarAcao($this::CONTROLADOR, 'excluirDividas', $this::EXCLUIR),
@@ -215,7 +215,7 @@ class ViewDividas extends ViewBase {
 						
 						<div class="form-group">
 							<label for="valor" class="col-form-label">Valor R$ *</label>
-							<input disabled="disabled" id="valor" name="valor" type="text" value="<?php echo $divida->getValor(); ?>" class="form-control money mgs_alerta" >
+							<input disabled="disabled" id="valor" name="valor" type="text" value="<?php echo moneyFormat($divida->getValor()); ?>" class="form-control money mgs_alerta" >
 						</div>
 						
 						<div class="form-group">

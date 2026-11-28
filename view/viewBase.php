@@ -19,6 +19,7 @@ abstract class ViewBase {
 	const TEXT_AREA = 'textarea';
 	const LISTAGEM = 'listagem';
 	const DATE = 'date';
+	const MONEY = 'money';
 	
 	/**
 	 * Operacao responsavel por montar o script batão de informacao de growlUI2
@@ -198,6 +199,9 @@ abstract class ViewBase {
 			}			
 			if(method_exists(get_class($objeto), $method)){
 				$valor = $objeto->$method();
+				if($campo->getTipo() == $this::MONEY){
+					$valor = moneyFormat($valor);
+				}
 			}
 		}
 		
@@ -422,11 +426,14 @@ abstract class ViewBase {
 				foreach ($tela->getCampos() as $campo){
 					$method = 'get'.ucfirst($campo->getNome());
 					if(method_exists(get_class($objeto), $method) ){
+						$id = ($objeto->getId() != null)?$objeto->getId():'';
 						if($campo->getTipo() == $this::CODIGO){
 							$html .= '<td '.$this->montarTdVisualizar($id, $tela).' >'.str_pad($objeto->$method(), 5, "0", STR_PAD_LEFT).'</td>';
-						}elseif ($campo->getTipo() == $this::DATE){
+						} else if ($campo->getTipo() == $this::DATE){
 							$html .= '<td '.$this->montarTdVisualizar($id, $tela).' >'.recuperaData($objeto->$method()).'</td>';
-						}else{
+						} else if ($campo->getTipo() == $this::MONEY){
+							$html .= '<td '.$this->montarTdVisualizar($id, $tela).' >'.moneyFormat($objeto->$method()).'</td>';
+						} else {
 							$html .= '<td '.$this->montarTdVisualizar($id, $tela).' >'.$objeto->$method().'</td>';
 						}
 					}

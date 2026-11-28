@@ -19,7 +19,7 @@ class ControladorDividas {
 		try {
 			$dividas = new Dividas();
 			$dividas->setDescricao($post["descricao"]);
-			$dividas->setValor($post["valor"]);
+			$dividas->setValor(fixNumberToDataBase($post["valor"]));
 			
 			// Formata data se vier do datepicker (pt-br) ou deixa caso esteja em formato americano
 			// Supondo que a view passa no formato americano ou pt-br dependendo do input
@@ -46,7 +46,7 @@ class ControladorDividas {
 			$dividas = new Dividas();
 			$dividas->setId($post["id"]);
 			$dividas->setDescricao($post["descricao"]);
-			$dividas->setValor($post["valor"]);
+			$dividas->setValor(fixNumberToDataBase($post["valor"]));
 			$dividas->setDataInicial(desformataData($post["dataInicial"]));
 			$dividas->setDataFinal(desformataData($post["dataFinal"]));
 			$dividas->setStatus('1');		
